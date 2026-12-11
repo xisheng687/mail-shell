@@ -1,10 +1,16 @@
+<div align="center">
+
 # MailShell
 
 **The zero-VPS, Cloudflare-native visual email shell for multi-project indie hackers & SaaS builders.**
 
+**English** · [简体中文](./docs/README.zh-CN.md) · [繁體中文](./docs/README.zh-TW.md) · [日本語](./docs/README.ja.md) · [한국어](./docs/README.ko.md) · [Français](./docs/README.fr.md) · [Deutsch](./docs/README.de.md) · [Español](./docs/README.es.md) · [Português](./docs/README.pt-BR.md) · [Italiano](./docs/README.it.md)
+
+</div>
+
 Bring your own email sender (**Cloudflare Email Sending**, **Resend**, **SMTP**, **Webhook**, or local **Mock**), manage transactional alerts, behavioral automations, dynamic segments, and scheduled campaigns across unlimited sites on **1 Cloudflare Worker + 1 D1 database (`$0–$5/mo`)**, embed it into any SaaS admin panel, and customize the UI with `--ms-*` CSS tokens.
 
-> **中文简介**：MailShell 是一个专为独立开发者与多站点 SaaS 团队打造的**零 VPS、Cloudflare 原生开源可视化邮件外壳（BYO-Email）**。一套部署（1 Worker + 1 D1，月成本 `$0–$5`）统一管理多个站点的交易直发、行为跟进、人群分群、全年排期与多语言模板，自由插拔发件通道（Cloudflare Email Sending / Resend / SMTP / Webhook / Mock），支持 `?embed=1` 无缝嵌入任意业务后台，并内置 10 国界面语言与 `--ms-*` 设计变量定制。
+![MailShell Overview](./docs/images/hero-overview.png)
 
 ---
 
@@ -24,6 +30,8 @@ Most indie hackers and lean SaaS teams get trapped between two extremes: **per-c
 ---
 
 ## Core Pillars
+
+![MailShell Automations and Template Studio](./docs/images/hero-workflow.png)
 
 1. **Zero-VPS Edge Runtime (`$0–$5/mo`)**: Runs natively on Cloudflare Workers + D1 SQLite + Cron Triggers (`*/5 * * * *`), engineered to stay well within Cloudflare Free/Paid query budgets with atomic job leases and stale-dispatch recovery.
 2. **Clear 3-Way Email Architecture**:
