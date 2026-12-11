@@ -1,0 +1,35 @@
+# MailShell Local Development Secrets (.dev.vars)
+# Copy this file to `.dev.vars` for local `wrangler dev`, or set via `wrangler secret put` in production.
+# NEVER commit `.dev.vars` to version control.
+
+# Set to `development` locally so admin UI works without a token; `wrangler.jsonc` defaults to `production` (fail-closed)
+MAILSHELL_ENV=development
+
+# Required in production (MAILSHELL_ENV=production): protects admin /api/* endpoints
+# Send via `Authorization: Bearer <ADMIN_API_KEY>` or `X-Admin-Key: <ADMIN_API_KEY>`
+# Uncomment to test admin token auth locally:
+# ADMIN_API_KEY=change-me-to-a-long-random-secret
+
+# Optional: HMAC secret for signing click-tracking redirects (/t/c/:logId?url=...&sig=...)
+# Falls back to each site's api_key if omitted.
+TRACKING_SECRET=change-me-to-another-random-secret
+
+# Optional: Cloudflare Email Sending REST API credentials
+CF_ACCOUNT_ID=
+CF_API_TOKEN=
+
+# Optional: Resend API key (referenced via provider_config.apiKeyEnv = "RESEND_API_KEY")
+RESEND_API_KEY=
+
+# Optional: SMTP relay password (if using smtp provider with relayUrl)
+SMTP_PASSWORD=
+
+# Optional: Comma-separated allowed CORS origins (leave unset in production for same-origin only)
+CORS_ORIGINS=http://localhost:5173
+
+# Public URL of your MailShell Worker (used for open/click tracking pixels & links)
+MAILSHELL_PUBLIC_URL=http://localhost:8787
+
+# Production Deploy Note:
+# Apply pure schema migrations (`migrations/0001_init.sql`..`0006_v1_3_segments_capping.sql`) to remote D1.
+# Demo seed (`seeds/demo.sql`) is for local evaluation only (`npm run db:seed:local`).

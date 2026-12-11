@@ -1,0 +1,386 @@
+/* ============================================================================
+   MailShell Apple Liquid Glass Component Styles
+   Driven 100% by --ms-* tokens defined in web/src/ui/tokens.css.
+   ============================================================================ */
+
+[data-theme="apple-glass"] {
+  font-family: var(--ms-font-sans);
+  color: var(--ms-text-primary);
+  background-color: var(--ms-bg-canvas);
+  background-image: var(--ms-bg-ambient);
+  background-attachment: fixed;
+}
+
+[data-theme="apple-glass"] code,
+[data-theme="apple-glass"] pre,
+[data-theme="apple-glass"] kbd,
+[data-theme="apple-glass"] .font-mono {
+  font-family: var(--ms-font-mono);
+}
+
+[data-theme="apple-glass"] .ms-shell-main {
+  background: transparent;
+}
+
+/* Floating Liquid Glass Sidebar */
+[data-theme="apple-glass"] .ms-shell-sidebar {
+  background: var(--ms-surface-glass);
+  backdrop-filter: blur(var(--ms-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ms-glass-blur)) saturate(180%);
+  border: 1px solid var(--ms-border-card);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-chrome);
+}
+
+@media (min-width: 768px) {
+  [data-theme="apple-glass"] .ms-shell-sidebar {
+    margin: 12px 0 12px 12px;
+    height: calc(100vh - 24px);
+    top: 12px;
+    border-radius: calc(var(--ms-radius-panel) - 2px);
+  }
+}
+
+/* Liquid Glass Sticky Topbar */
+[data-theme="apple-glass"] .ms-shell-topbar {
+  background: var(--ms-surface-glass);
+  backdrop-filter: blur(var(--ms-glass-blur)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ms-glass-blur)) saturate(180%);
+  border-bottom: 1px solid var(--ms-border-card);
+  box-shadow: var(--ms-glass-specular);
+}
+
+@media (min-width: 768px) {
+  [data-theme="apple-glass"] .ms-shell-topbar-standalone {
+    margin: 12px 20px 0;
+    border-radius: calc(var(--ms-radius-panel) - 4px);
+    border: 1px solid var(--ms-border-card);
+    top: 12px;
+    box-shadow: var(--ms-glass-specular), var(--ms-shadow-panel);
+  }
+}
+
+/* Sidebar Navigation Items */
+[data-theme="apple-glass"] .ms-nav-item {
+  border-radius: var(--ms-radius-input);
+  height: var(--ms-control-h);
+  font-size: 13.5px;
+  color: var(--ms-text-primary);
+}
+[data-theme="apple-glass"] .ms-nav-item svg {
+  color: var(--ms-text-muted);
+}
+[data-theme="apple-glass"] .ms-nav-item:hover {
+  background: var(--ms-hover-fill);
+}
+[data-theme="apple-glass"] .ms-nav-item[aria-current="page"] {
+  background: var(--ms-accent-soft);
+  color: var(--ms-accent-hover);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ms-accent) 18%, transparent);
+}
+[data-theme="apple-glass"] .ms-nav-item[aria-current="page"] svg {
+  color: var(--ms-accent);
+}
+
+/* Outer Panels & KPI Cards (Tier 1: --ms-radius-panel) */
+[data-theme="apple-glass"] .ms-panel,
+[data-theme="apple-glass"] .ms-kpi {
+  background: var(--ms-surface-card);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  border: 1px solid var(--ms-border-hairline);
+  border-radius: var(--ms-radius-panel);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-panel);
+}
+
+[data-theme="apple-glass"] .ms-kpi-clickable:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-chrome);
+}
+
+/* Nested Sub-Panels (Tier 2: --ms-radius-card) */
+[data-theme="apple-glass"] .ms-subpanel {
+  border-radius: var(--ms-radius-card);
+  background: var(--ms-surface-subpanel);
+  border: 1px solid var(--ms-border-hairline);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Selectable Cards (Tier 2: --ms-radius-card + Apple Soft Focus Ring) */
+[data-theme="apple-glass"] .ms-select-card {
+  border-radius: var(--ms-radius-card);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-card);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-control);
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+[data-theme="apple-glass"] .ms-select-card:hover {
+  background: var(--ms-surface-control-hover);
+  border-color: var(--ms-border-control-hover);
+}
+[data-theme="apple-glass"] .ms-select-card[aria-pressed="true"] {
+  border: 1px solid var(--ms-accent-border);
+  background: var(--ms-accent-tint);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8), var(--ms-accent-ring);
+}
+
+/* Data Tables */
+[data-theme="apple-glass"] .ms-table-wrap {
+  background: var(--ms-surface-card);
+  border: 1px solid var(--ms-border-hairline);
+  border-radius: var(--ms-radius-panel);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-panel);
+}
+[data-theme="apple-glass"] .ms-table th {
+  background: var(--ms-surface-table-head);
+  color: var(--ms-text-muted);
+}
+
+/* Buttons (--ms-control-h + --ms-radius-button) */
+[data-theme="apple-glass"] .ms-btn {
+  height: var(--ms-control-h);
+  padding: 0 14px;
+  border-radius: var(--ms-radius-button);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-control);
+  color: var(--ms-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-control);
+}
+[data-theme="apple-glass"] .ms-btn:hover:not(:disabled) {
+  background: var(--ms-surface-control-hover);
+  border-color: var(--ms-border-control-hover);
+}
+[data-theme="apple-glass"] .ms-btn-sm {
+  height: var(--ms-control-h-sm);
+  padding: 0 11px;
+  font-size: 12px;
+}
+[data-theme="apple-glass"] .ms-btn-primary {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ms-accent) 88%, white) 0%, var(--ms-accent) 100%);
+  border-color: color-mix(in srgb, var(--ms-accent-hover) 55%, transparent);
+  color: #FFFFFF;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 8px color-mix(in srgb, var(--ms-accent) 28%, transparent);
+}
+[data-theme="apple-glass"] .ms-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, var(--ms-accent) 0%, var(--ms-accent-hover) 100%);
+}
+[data-theme="apple-glass"] .ms-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ms-text-muted);
+}
+[data-theme="apple-glass"] .ms-btn-ghost:hover:not(:disabled) {
+  background: var(--ms-hover-fill);
+  color: var(--ms-text-primary);
+}
+
+/* Inputs, Selects & Textareas (Tier 3: --ms-radius-input) */
+[data-theme="apple-glass"] .ms-input,
+[data-theme="apple-glass"] .ms-select {
+  height: var(--ms-control-h);
+  border-radius: var(--ms-radius-input);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-control);
+  color: var(--ms-text-primary);
+  font-size: 13px;
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-control);
+}
+[data-theme="apple-glass"] .ms-textarea {
+  border-radius: var(--ms-radius-input);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-control);
+  color: var(--ms-text-primary);
+}
+[data-theme="apple-glass"] .ms-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236E7781' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
+  background-size: 14px 14px;
+  padding-right: 32px;
+}
+[data-theme="apple-glass"] .ms-input:focus,
+[data-theme="apple-glass"] .ms-select:focus,
+[data-theme="apple-glass"] .ms-textarea:focus {
+  border-color: var(--ms-accent);
+  box-shadow: var(--ms-accent-ring);
+}
+
+/* Pill Toolbar Controls */
+[data-theme="apple-glass"] .ms-pill-control {
+  height: var(--ms-control-h);
+  border-radius: var(--ms-radius-button);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-control);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-control);
+}
+[data-theme="apple-glass"] .ms-pill-control:hover {
+  background: var(--ms-surface-control-hover);
+  border-color: var(--ms-border-control-hover);
+}
+[data-theme="apple-glass"] .ms-pill-control:focus {
+  border-color: var(--ms-accent);
+  box-shadow: var(--ms-accent-ring);
+}
+
+/* Segmented Pill Control */
+[data-theme="apple-glass"] .ms-seg {
+  height: var(--ms-control-h);
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ms-radius-button);
+  background: rgba(15, 23, 42, 0.055);
+  border: 1px solid var(--ms-border-hairline);
+  padding: 3px;
+  gap: 2px;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+[data-theme="apple-glass"] .ms-seg button {
+  height: calc(var(--ms-control-h) - 8px);
+  padding: 0 12px;
+  border-radius: var(--ms-radius-button);
+  border: 0;
+  background: transparent;
+  color: var(--ms-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+[data-theme="apple-glass"] .ms-seg button + button {
+  border-left: 0;
+}
+[data-theme="apple-glass"] .ms-seg button:hover {
+  color: var(--ms-text-primary);
+  background: rgba(255, 255, 255, 0.45);
+}
+[data-theme="apple-glass"] .ms-seg button[aria-pressed="true"],
+[data-theme="apple-glass"] .ms-seg button[aria-selected="true"] {
+  background: #FFFFFF;
+  color: var(--ms-text-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 0 0 0.5px rgba(15, 23, 42, 0.06);
+}
+[data-theme="apple-glass"] .ms-seg button[aria-pressed="true"] svg,
+[data-theme="apple-glass"] .ms-seg button[aria-selected="true"] svg {
+  color: var(--ms-accent);
+}
+
+[data-theme="apple-glass"] .ms-seg-sm {
+  height: var(--ms-control-h-sm);
+  padding: 2px;
+}
+[data-theme="apple-glass"] .ms-seg-sm button {
+  height: calc(var(--ms-control-h-sm) - 6px);
+  padding: 0 10px;
+  font-size: 12px;
+}
+
+/* Badges & Chips */
+[data-theme="apple-glass"] .ms-chip {
+  height: var(--ms-control-h);
+  padding: 0 13px;
+  border-radius: var(--ms-radius-button);
+  background: var(--ms-surface-control);
+  border: 1px solid var(--ms-border-card);
+  font-size: 13px;
+  box-shadow: var(--ms-glass-specular);
+}
+[data-theme="apple-glass"] .ms-chip[aria-pressed="true"] {
+  background: var(--ms-accent-soft);
+  color: var(--ms-accent-hover);
+  border-color: var(--ms-accent-border);
+  font-weight: 600;
+}
+
+[data-theme="apple-glass"] .ms-pill {
+  border-radius: var(--ms-radius-pill);
+  padding: 0 8px;
+}
+[data-theme="apple-glass"] .ms-pill-acc {
+  background: var(--ms-info-bg);
+  color: var(--ms-info-fg);
+}
+[data-theme="apple-glass"] .ms-pill-good {
+  background: var(--ms-good-bg);
+  color: var(--ms-good-fg);
+}
+[data-theme="apple-glass"] .ms-pill-warn {
+  background: var(--ms-warn-bg);
+  color: var(--ms-warn-fg);
+}
+[data-theme="apple-glass"] .ms-pill-crit {
+  background: var(--ms-crit-bg);
+  color: var(--ms-crit-fg);
+}
+[data-theme="apple-glass"] .ms-pill-purple {
+  background: var(--ms-purple-bg);
+  color: var(--ms-purple-fg);
+}
+
+/* Liquid Glass Drawers & Modals */
+[data-theme="apple-glass"] .ms-drawer-panel {
+  background: var(--ms-surface-glass-strong);
+  backdrop-filter: blur(var(--ms-glass-blur-strong)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ms-glass-blur-strong)) saturate(180%);
+  border-left: 1px solid var(--ms-border-hairline);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-float);
+}
+@media (min-width: 640px) {
+  [data-theme="apple-glass"] .ms-drawer-panel {
+    margin: 12px 12px 12px 0;
+    height: calc(100% - 24px);
+    border-radius: var(--ms-radius-panel);
+    border: 1px solid var(--ms-border-hairline);
+  }
+}
+
+[data-theme="apple-glass"] .ms-modal-panel {
+  background: var(--ms-surface-glass-strong);
+  backdrop-filter: blur(var(--ms-glass-blur-strong)) saturate(180%);
+  -webkit-backdrop-filter: blur(var(--ms-glass-blur-strong)) saturate(180%);
+  border: 1px solid var(--ms-border-hairline);
+  border-radius: var(--ms-radius-panel);
+  box-shadow: var(--ms-glass-specular), var(--ms-shadow-float);
+}
+
+/* Global Safety Net: Soften any remaining legacy utility classes */
+[data-theme="apple-glass"] .border-\[\#DEE0E3\],
+[data-theme="apple-glass"] .border-\[\#DEE0E3\]\/70,
+[data-theme="apple-glass"] .border-\[\#DEE0E3\]\/80 {
+  border-color: var(--ms-border-card);
+}
+[data-theme="apple-glass"] .border-\[\#336DF4\] {
+  border-color: var(--ms-accent-border);
+}
+[data-theme="apple-glass"] .rounded-\[8px\]:not(input):not(select):not(textarea),
+[data-theme="apple-glass"] .rounded-lg:not(input):not(select):not(textarea) {
+  border-radius: var(--ms-radius-card);
+}
+[data-theme="apple-glass"] .rounded-\[6px\]:not(input):not(select):not(textarea):not(code):not(span),
+[data-theme="apple-glass"] .rounded-md:not(input):not(select):not(textarea):not(code):not(span) {
+  border-radius: calc(var(--ms-radius-card) - 2px);
+}
+
+/* Accessibility: Reduced Transparency Fallback */
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="apple-glass"] .ms-shell-sidebar,
+  [data-theme="apple-glass"] .ms-shell-topbar,
+  [data-theme="apple-glass"] .ms-drawer-panel,
+  [data-theme="apple-glass"] .ms-modal-panel,
+  [data-theme="apple-glass"] .ms-panel,
+  [data-theme="apple-glass"] .ms-kpi,
+  [data-theme="apple-glass"] .ms-table-wrap {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: #FFFFFF;
+  }
+}

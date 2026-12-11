@@ -1,0 +1,98 @@
+/* ============================================================================
+   MailShell Design Token Menu (--ms-*)
+   Single source of truth for theme customization.
+   Override any token in CSS or pass `uiTokens={{ '--ms-accent': '#6366F1' }}`
+   to <MailShellApp /> when embedding in your own SaaS.
+   ============================================================================ */
+
+[data-theme="apple-glass"] {
+  /* ---- Canvas & Atmospheric Backdrop ---- */
+  --ms-bg-canvas: #EEF2F8;
+  --ms-bg-ambient:
+    radial-gradient(ellipse 68% 52% at 6% -6%, rgba(0, 122, 255, 0.11), transparent 62%),
+    radial-gradient(ellipse 58% 46% at 96% 4%, rgba(88, 86, 214, 0.09), transparent 58%),
+    radial-gradient(ellipse 52% 48% at 52% 104%, rgba(52, 199, 89, 0.07), transparent 60%);
+
+  /* ---- Surfaces & Glass Blur ---- */
+  --ms-surface-glass: rgba(255, 255, 255, 0.70);
+  --ms-surface-glass-strong: rgba(255, 255, 255, 0.86);
+  --ms-surface-card: rgba(255, 255, 255, 0.93);
+  --ms-surface-subpanel: rgba(242, 244, 248, 0.68);
+  --ms-surface-table-head: rgba(242, 244, 248, 0.86);
+  --ms-surface-control: rgba(255, 255, 255, 0.84);
+  --ms-surface-control-hover: rgba(255, 255, 255, 0.98);
+  --ms-glass-blur: 24px;
+  --ms-glass-blur-strong: 28px;
+  --ms-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.90);
+
+  /* ---- Brand Accent & Interactive States ---- */
+  --ms-accent: #007AFF;
+  --ms-accent-hover: #0066D6;
+  --ms-accent-active: #0051B3;
+  --ms-accent-soft: rgba(0, 122, 255, 0.12);
+  --ms-accent-tint: rgba(0, 122, 255, 0.055);
+  --ms-accent-border: rgba(0, 122, 255, 0.42);
+  --ms-accent-ring: 0 0 0 3px rgba(0, 122, 255, 0.13);
+
+  /* ---- Typography & Text Hierarchy ---- */
+  --ms-text-primary: #1D1D1F;
+  --ms-text-secondary: #5C626E;
+  --ms-text-muted: #6E7781;
+  --ms-text-placeholder: #86868B;
+  --ms-font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --ms-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---- Semantic Status Colors ---- */
+  --ms-info-bg: #DCEEFF;
+  --ms-info-fg: #0051B3;
+  --ms-good-bg: #D9F5D6;
+  --ms-good-fg: #1F7A14;
+  --ms-warn-bg: #FEEAD2;
+  --ms-warn-fg: #A35A00;
+  --ms-crit-bg: #FDE2E2;
+  --ms-crit-fg: #B42B26;
+  --ms-purple-bg: #EFE6FE;
+  --ms-purple-fg: #6D28D9;
+
+  /* ---- Hairline Borders & Dividers ---- */
+  --ms-border-hairline: rgba(15, 23, 42, 0.06);
+  --ms-border-card: rgba(15, 23, 42, 0.075);
+  --ms-border-control: rgba(15, 23, 42, 0.10);
+  --ms-border-control-hover: rgba(15, 23, 42, 0.16);
+  --ms-divider: rgba(15, 23, 42, 0.075);
+  --ms-hover-fill: rgba(15, 23, 42, 0.045);
+
+  /* ---- 3-Tier Radius Scale & Control Heights ---- */
+  --ms-radius-panel: 20px;
+  --ms-radius-card: 14px;
+  --ms-radius-input: 10px;
+  --ms-radius-button: 9999px;
+  --ms-radius-pill: 9999px;
+  --ms-control-h: 36px;
+  --ms-control-h-sm: 30px;
+
+  /* ---- Ambient Elevations ---- */
+  --ms-shadow-panel:
+    0 1px 3px rgba(15, 23, 42, 0.035),
+    0 6px 18px -6px rgba(15, 23, 42, 0.055);
+  --ms-shadow-chrome:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 8px 24px -4px rgba(15, 23, 42, 0.07),
+    0 2px 6px rgba(15, 23, 42, 0.03);
+  --ms-shadow-float:
+    0 2px 6px rgba(15, 23, 42, 0.06),
+    0 18px 44px -8px rgba(15, 23, 42, 0.14);
+  --ms-shadow-control: 0 1px 2px rgba(15, 23, 42, 0.04);
+
+  /* Map legacy CSS vars so any inherited rules stay 100% in sync */
+  --B500: var(--ms-accent);
+  --B600: var(--ms-accent-hover);
+  --B700: var(--ms-accent-active);
+  --text-title: var(--ms-text-primary);
+  --text-caption: var(--ms-text-muted);
+  --text-placeholder: var(--ms-text-placeholder);
+  --line-border: var(--ms-border-control);
+  --line-divider: var(--ms-divider);
+  --fill-hover: var(--ms-hover-fill);
+  --fill-active: var(--ms-accent-soft);
+}
